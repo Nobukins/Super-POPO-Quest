@@ -326,7 +326,7 @@
       Q.snd.play("heal");
       yield* say("しんぷ「どくを ちりょう しました。」");
     }
-    if (yield* Q.ask("しんぷ「ぼうけんのしょに きろく しますか？」")) yield* Q.menu.saveMenu();
+    if (yield* Q.ask("しんぷ「きろくノートに きろく しますか？」")) yield* Q.menu.saveMenu();
   };
   EV.ev_castle_man = function* () {
     if (flag("orbR")) { yield* say("おとこ「ガンテツは こどもを まもってたって！？\nひとは みかけに よらねえなあ。」"); return; }
@@ -548,7 +548,7 @@
     Q.healAll();
     Q.flash(0.2, "#a0ffd0");
     yield* say("ふしぎな ひかりが みんなを つつみこんだ…\nHPと MPが かいふくした！");
-    if (yield* Q.ask("ぼうけんのしょに きろく しますか？")) yield* Q.menu.saveMenu();
+    if (yield* Q.ask("きろくノートに きろく しますか？")) yield* Q.menu.saveMenu();
   };
 
   EV.gameover = function* () {
