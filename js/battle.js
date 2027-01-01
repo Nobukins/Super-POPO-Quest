@@ -511,7 +511,7 @@
       else {
         const r = physDamage(m, t, 1);
         m.tame = false;
-        if (r.crit) { Q.flash(0.12); yield* msg("かいしんの いちげき！", 0.35); }
+        if (r.crit) { Q.flash(0.12); yield* msg("ズバッと きまったポ！", 0.35); }
         yield* hurt(t, r.dmg, r);
         if (t.alive && r.dmg) yield* msg(`${t.name}に ${r.dmg}の ダメージ！`, 0.5);
         yield* counterThorns(m, t);
@@ -549,7 +549,7 @@
         const dmg = s.useAtk ? Math.max(1, Math.round((power) * rnd(0.9, 1.1) * elemK(t, s.elem))) : magDamage(m, t, s.power, s.k, s.elem);
         yield* hurt(t, dmg);
         const k = elemK(t, s.elem);
-        if (t.alive) yield* msg(`${t.name}に ${dmg}の ダメージ！${k > 1 ? " こうかは ばつぐんだ！" : k < 1 && k > 0 ? " あまり きいていない…" : ""}`, 0.45);
+        if (t.alive) yield* msg(`${t.name}に ${dmg}の ダメージ！${k > 1 ? " じゃくてんを ついたポ！" : k < 1 && k > 0 ? " あまり きいていない…" : ""}`, 0.45);
       }
     } else if (s.kind === "phys") {
       yield* playFx(s.anim, m, targets);
