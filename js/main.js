@@ -87,7 +87,7 @@
         const slots = [];
         for (let i = 1; i <= Q.SLOTS; i++) {
           const inf = Q.saveInfo(i);
-          slots.push({ label: `きろくノート ${i}`, value: i, disabled: !inf, right: inf ? `${inf.name} Lv${inf.lv} ${Q.fmtTime(inf.time)}` : "－" });
+          slots.push({ label: `ポポノート ${i}`, value: i, disabled: !inf, right: inf ? `${inf.name} Lv${inf.lv} ${Q.fmtTime(inf.time)}` : "－" });
         }
         const s = yield* Q.select(slots, { x: 20, y: 118, w: 216 });
         if (!s) continue;

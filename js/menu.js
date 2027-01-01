@@ -349,12 +349,12 @@
     const items = [];
     for (let i = 1; i <= Q.SLOTS; i++) {
       const inf = Q.saveInfo(i);
-      items.push({ label: `きろくノート ${i}`, value: i, right: inf ? `${inf.name} Lv${inf.lv}` : "－ からっぽ －" });
+      items.push({ label: `ポポノート ${i}`, value: i, right: inf ? `${inf.name} Lv${inf.lv}` : "－ からっぽ －" });
     }
     const v = yield* Q.select(items, { x: 30, y: 60, w: 196, title: "どこに きろく しますか？" });
     if (!v) return false;
-    if (Q.saveInfo(v) && !(yield* Q.ask(`きろくノート ${v}に うわがき しますか？`))) return false;
-    if (Q.saveTo(v)) { Q.snd.play("save"); yield* Q.say(`きろくノート ${v}に きろく しました。`); }
+    if (Q.saveInfo(v) && !(yield* Q.ask(`ポポノート ${v}に うわがき するポ？`))) return false;
+    if (Q.saveTo(v)) { Q.snd.play("save"); yield* Q.say(`ポポノート ${v}に きろく したポ！`); }
     else yield* Q.say("きろく できませんでした…\n（ブラウザの ほぞんが つかえないようです）");
     return true;
   }
@@ -371,7 +371,7 @@
     yield 2.6;
     yield* Q.fadeIn(0.6);
     yield* Q.say("やどやの しゅじん「おはようございます！ ゆうべは よく ねむれましたか？」");
-    if (yield* Q.ask("きろくノートに きろく しますか？")) yield* saveMenu();
+    if (yield* Q.ask("ポポノートに きろく するポ？")) yield* saveMenu();
   }
 
   // ---------------------------------------------------------------- おみせ
